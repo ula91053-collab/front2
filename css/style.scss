@@ -1,0 +1,908 @@
+/* обнуление отступов */
+@use '../css/cart';
+@use '../css/catalog';
+@use '../css/tablet';
+@use '../css/mobile';
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.menu {
+    &-mob {
+        display: none;
+    }
+    &-mob__cart {
+        display: none;
+    }
+    &-mob__catalog {
+        display: none;
+    }
+}
+
+.for {
+    margin-top: 32px;
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(12, 1fr);
+}
+
+/* для h1 "Всё, чего заслуживает ваш дом" */
+.hero__title {
+    font-weight: 600;
+    font-size: 64px;
+    line-height: 70px;
+    margin-top: 64px;
+    margin-bottom: 16px;
+    color: rgba(255, 255, 255, 1);
+    max-width: 792px;
+}
+
+.center {
+    padding-left: calc(50% - 601px);
+    padding-right: calc(50% - 601px);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* самый верхний блок */
+.header {
+    height: 76px;
+    display: flex;
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.8);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+
+    /* поисковая строка */
+    &__search {
+        width: 288px;
+        height: 41px;
+        border: 1px solid #FFFFFF;
+        box-sizing: border-box;
+        border-radius: 20px;
+        background-color: transparent;
+        outline: none;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 19.5px;
+        color: #FFFFFF;
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    &__search::placeholder {
+        color: rgba(255, 255, 255, 1);
+        font-family: Montserrat;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 100%;
+        text-align: left;
+    }
+
+    /* Блок Каталог, Корзина */
+    &__nav {
+        display: flex;
+        gap: 32px;
+    }
+
+    &__nav-link {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        color: #FFFFFF;
+        text-decoration: none;
+    }
+
+    /* подчеркивание */
+    &__nav-link:hover {
+        text-decoration: underline;
+    }
+
+    &__nav-link--catalog {
+        width: 66px;
+    }
+
+    &__nav-link--basket {
+        width: 72px;
+    }
+}
+
+/* фон в шапке сайта */
+.main-img {
+    background-image: url("../img/фон в шапке.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    width: 100%;
+
+    &-catalog {
+        background-image: url("../img/top_catalog.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        box-sizing: border-box;
+    }
+}
+
+/* размер блока в шапке */
+.hero {
+    width: 100%;
+    height: 735px;
+
+    /* p (Наша мебель — ваше отражение) */
+    &__description {
+        font-size: 24px;
+        line-height: 32px;
+        margin-bottom: 16px;
+        max-width: 792px;
+        height: 32px;
+        color: rgba(255, 255, 255, 1);
+        font-weight: 400;
+    }
+
+    /* для ссылки: "Перейти в каталог" */
+    &__link {
+        width: 155px;
+        height: 24px;
+        color: rgba(255, 255, 255, 1);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        text-decoration-line: underline;
+    }
+}
+/* для "Специальные предложения" */
+.offers {
+    margin-top: 64px;
+
+    &__title {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        color: rgba(0, 0, 0, 1);
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 100%;
+        margin-bottom: 32px;
+    }
+
+    /* Мебель для */
+    &__subtitle {
+        color: rgba(0, 0, 0, 1);
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 100%;
+    }
+
+    /* позиции элементов */
+    &__products {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 33px;
+        max-width: 100%;
+    }
+}
+/* для "Каталог" */
+.hero-catalog {
+    height: 324px;
+
+    &__title {
+        color: rgba(255, 255, 255, 1);
+        font-family: Montserrat;
+        font-size: 64px;
+        font-weight: 600;
+        line-height: 70px;
+        letter-spacing: 0%;
+        text-align: left;
+        padding-top: 127px;
+    }
+}
+
+.catalog {
+
+    /* стилизация фильтрации и ссылок после шапки */
+    &__controls {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 32px;
+        width: 100%;
+    }
+
+    /* Стили для ссылок внутри блока фильтрации */
+    &__filter a {
+        color: rgba(0, 0, 0, 1);
+        font-family: Montserrat;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 32px;
+        letter-spacing: 0%;
+        text-decoration: none;
+    }
+
+    /* Цвет ссылок при наведении */
+    &__filter a:hover {
+        color: rgba(222, 215, 215, 0.8);
+    }
+
+    &__sorting {
+        display: flex;
+        gap: 16px;
+        margin-top: 61px;
+    }
+
+    &__sorting-button {
+        color: rgba(0, 0, 0, 1);
+        font-family: Montserrat;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 100%;
+        letter-spacing: 0%;
+        text-align: left;
+        width: auto;
+        height: 40px;
+        padding: 0 20px;
+        box-sizing: border-box;
+        border: 1px solid rgba(196, 196, 196, 1);
+        border-radius: 20px;
+        background-color: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__sorting-arrow {
+        width: 20px;
+        height: 11px;
+        transform: rotate(-180deg);
+        background: rgba(0, 0, 0, 1);
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+}
+
+
+@media (max-width: 1024px) and (min-width: 768px) {
+        .catalog__controls {
+            flex-direction: column;
+    }
+    }
+
+@media (max-width: 1024px) and (min-width: 768px) {
+        .catalog__controls {
+            flex-direction: row;
+    }
+    }
+
+.for {
+
+    /* мебель для */
+    .for-box {
+        padding-top: 64px;
+    }
+
+    &__item {
+        height: 415px;
+        grid-column: span 4;
+        color: rgba(255, 255, 255, 1);
+        font-size: 34px;
+        font-weight: 600;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-size: cover;
+        background-position: center;
+    }
+
+    &__item_big {
+        grid-column: span 6;
+    }
+
+    &__item_1 {
+        background-image: url(../img/for-1.jpg);
+    }
+
+    &__item_2 {
+        background-image: url(../img/for-2.jpg);
+    }
+
+    &__item_3 {
+        background-image: url(../img/for-3.jpg);
+    }
+
+    &__item_4 {
+        background-image: url(../img/for-4.jpg);
+    }
+
+    &__item_5 {
+        background-image: url(../img/for-5.jpg);
+    }
+}
+
+.product {
+
+    /* спец предложения название товара */
+    &__name {
+        color: rgba(0, 0, 0, 1);
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 100%;
+        margin-top: 10px;
+    }
+
+    &__description {
+        color: rgba(136, 136, 136, 1);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 100%;
+        margin-top: 9px;
+    }
+
+    /* цена в ряд */
+    &__prices {
+        display: flex;
+        flex-direction: row;
+        gap: 32px;
+        align-items: center;
+    }
+
+    &__price--new {
+        color: rgba(5, 5, 5, 1);
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 100%;
+        margin-top: 12px;
+    }
+
+    &__price--old {
+        color: rgba(136, 136, 136, 1);
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 100%;
+        text-decoration-line: line-through;
+        margin-top: 13px;
+    }
+}
+
+/* КАТАЛОГ ТОВАРОВ */
+.catalog__title {
+    color: rgba(0, 0, 0, 1);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 100%;
+    margin-top: 72px;
+    margin-bottom: 32px;
+
+}
+
+
+/* название товара из каталога */
+.catalog-item__name {
+    color: rgba(0, 0, 0, 1);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 100%;
+    margin-top: 10px;
+}
+
+/* описание каталог */
+.catalog-item__description {
+    color: rgba(136, 136, 136, 1);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 100%;
+    width: 379px;
+    margin-top: 8px;
+}
+
+/* цена каталог */
+.catalog-item__price {
+    color: rgba(5, 5, 5, 1);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 100%;
+    margin-top: 12px;
+}
+
+.catalog__products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.product, .catalog-item {
+    width: 378px;
+    margin-bottom: 20px;
+}
+
+/* ссылка "Перейти в каталог" */
+.catalog__show-more {
+    display: flex;
+    margin-top: 32px;
+    margin-bottom: 64px;
+}
+
+/* Ссылка */
+.catalog__link {
+    color: rgba(0, 0, 0, 1);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.catalog__link:hover {
+    color: rgba(222, 215, 215, 0.8);
+}
+
+/* цвет фона футера */
+.footer {
+    min-height: 207px;
+    background-color: #F7F6F6;
+    margin-top: 50px;
+
+    &__div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-direction: row;
+    }
+
+    /* логотип */
+    &__logo {
+        margin-top: 32px;
+        width: 198px;
+        height: 44px;
+    }
+
+    /* Меню */
+    &__title {
+        font-weight: 500;
+        font-size: 24px;
+        line-height: 29px;
+        color: #000000;
+        margin-top: 32px;
+    }
+
+    &__article-contacts {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* Главная, Каталог, Корзина, номер телефона, email */
+    &__link {
+        color: rgba(136, 136, 136, 1);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 100%;
+        text-decoration: none;
+        margin-bottom: 12px;
+    }
+
+    /* Добавляем нижнее подчеркивание при наведении на все ссылки */
+    &__link:hover {
+        text-decoration-line: underline;
+    }
+
+    &__social {
+        display: flex;
+        gap: 20px;
+    }
+
+    /* убираю маркеры-точки */
+    &__menu {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    &__contacts {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &__botton {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__subscribe {
+        gap: 8px;
+    }
+
+    /* Получайте наши новости и обновления */
+    &__subscribe-text {
+        color: rgba(0, 0, 0, 1);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 100%;
+        margin-top: 32px;
+    }
+
+    /* Поле ввода (ваш e-mail) */
+    &__subscribe-input {
+        width: 260px;
+        height: 40px;
+        box-sizing: border-box;
+        border: 1px solid rgba(196, 196, 196, 1);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 1);
+        color: rgba(196, 196, 196, 1);
+        padding-left: 20px;
+    }
+
+    /* Кнопке "Подписаться" */
+    &__subscribe-button {
+        width: 260px;
+        height: 40px;
+        border: none;
+        border-radius: 16px;
+        background: rgba(222, 215, 215, 0.41);
+        color: rgba(0, 0, 0, 1);
+    }
+}
+
+// mobile version
+$width-catalog-item: 92vw;
+
+@media (max-width: 767px) {
+
+// блок фильтрации: начало
+    .selection-dropdown {
+        display: flex;
+        flex-direction: column;
+        width: 342px;
+        left: 0;
+    }
+    .selection-options {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        margin: 20px;
+    }
+    .options-column {
+        width: 100%;
+    }
+    .color-selectors {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+    }
+    .color-selectors label {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+    }
+    .selection-actions {
+        float: none;
+        margin: 20px auto;
+        text-align: center;
+    }
+    .action-button {
+        margin: 0 auto;
+    }
+// блок фильтрации: конец
+
+
+    .menu-mob {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+
+    &__catalog {
+        display: flex;
+        align-items: center;
+        gap: 32px;  
+    }
+
+    &__cart {
+        display: flex;
+        align-items: center;
+        gap: 32px;   
+    }
+}
+    .center {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .header {
+        padding-top: 32px;
+        border-bottom: none;
+
+        &__search {
+            display: none;
+        }
+
+        &__logo {
+            width: 99px;
+        }
+
+        &__nav {
+            display: none;
+        }
+    }
+
+    .hero {
+        &__title {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 100%;
+            letter-spacing: 0%;
+            text-align: center;
+        }
+
+        &__description {
+            font-size: 16px;
+            line-height: 32px;
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        &__link {
+            font-size: 14px;
+            text-align: center;
+            text-decoration-line: underline;
+            display: block; 
+            margin: 0 auto; 
+        }
+// cart style
+        &-catalog__title {
+            font-size: 48px;
+            font-weight: 600;
+            text-align: center;
+        }
+    }
+
+    .offers__subtitle {
+        font-size: 24px;
+        line-height: 29px;
+    }
+
+@media (max-width: 768px) {
+    .for {
+        grid-template-columns: 1fr;
+        gap: 16px;
+
+        &__item {
+            grid-column: 1 / -1;
+            height: 244px;
+            font-size: 28px;
+            line-height: 34px;
+        }
+            &__item_big {
+                height: 244px;
+            }
+        }
+    }
+
+    .product {
+        &__name {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        &__price {
+            font-size: 18px;
+            font-weight: 500;
+        }
+    }
+
+    .offers {
+        &__product {
+            width: 342.93px;
+        }
+
+        &__title {
+            font-size: 24px;
+            line-height: 29px;
+        }
+
+        &__name {
+            font-size: 18px;
+            line-height: 22px;
+            width: $width-catalog-item;
+        }
+
+        &__description {
+            font-size: 14px;
+            line-height: 17px;
+            width: $width-catalog-item;
+        }
+
+        &__price--new {
+            font-size: 18px;
+            line-height: 22px;
+        }
+
+        &__price--old {
+            font-size: 14px;
+            line-height: 17px;
+        }
+    }
+
+    .footer {
+        margin-top: 32px;
+        padding-bottom: 16px;
+
+        &__logo {
+            display: none;
+        }
+
+        &__div {
+            gap: 70px;
+            justify-content: center;
+        }
+    }
+
+    .selection {
+        &__dropdown {
+            display: none;
+        }
+
+        &__panel {
+            flex-direction: column-reverse;
+            gap: 10px;
+        }
+    }
+
+    .catalog {
+        &__title {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        &__item__name {
+            font-size: 18px;
+        }
+
+        &__item__prices {
+            font-size: 18px;
+        }
+
+        &__controls {
+            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 14px;
+        }
+    }
+
+    .heading {
+        &__big {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 59px;
+            text-align: center;
+            margin-top: 84px;
+        }
+    }
+
+    .cart {
+        display: flex;
+        flex-direction: column;
+        margin-top: 92px;
+
+        &__image {
+            display: none;
+        }
+
+        &__name-box {
+            display: none;
+        }
+
+        &__button_black {
+            background-color: black;
+            color: white;
+        }
+
+        &__product-name {
+            font-size: 18px;
+            line-height: 22px;
+        }
+
+        &__product-description {
+            font-size: 12px;
+            line-height: 15px;
+        }
+
+        &__product-price {
+            font-size: 12px;
+            line-height: 15px;
+        }
+
+        &__button-item {
+            margin-top: 0px;
+        }
+    }
+
+    .heading-big {
+        font-size: 48px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .selection-panel {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+}
+
+/* Плавные переходы для всех кнопок и ссылок */
+a, button {
+    transition: all 0.3s ease;
+}
+
+/* Эффект наведения для кнопок */
+.cart__button-item:hover, .order__button:hover {
+    background-color: #333;
+    color: #fff;
+    border-color: #333;
+}
+
+/* Анимация "Оформить заказ" */
+.order__button {
+    animation: pulse 1.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Эффект при наведении */
+.footer__subscribe-button:hover {
+    border: 1px solid rgba(0, 0, 0, 1); /* Чёрная рамка */
+}
+
+/* картинки svg */
+.product {
+    position: relative;
+}
+
+.product__icons {
+    display: none;
+}
+
+.product:hover {
+    .product__icons {
+        display: block;
+        width: 60px;
+        display: flex;
+        gap: 21px;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        margin-top: 10px;
+        margin-right: 10px;
+    }
+}
+
+@media (min-width: 767px) and (max-width: 1024px) {
+    .selection-dropdown{
+        left: auto;
+        right: 0;    
+    }
+}

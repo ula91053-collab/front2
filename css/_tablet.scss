@@ -1,0 +1,47 @@
+@media (max-width: 1024px) and (min-width: 768px){
+    .center {
+        padding-left: calc(50% - 393px);
+        padding-right: calc(50% - 393px);
+    }
+
+    .for__item {
+        height: 268px;
+    }
+
+    .catalog__div {
+        gap: 28px;
+    }
+
+
+
+    .footer__logo {
+        display: none;
+    }
+
+    .cart {
+        grid-template-columns: repeat(8, 1fr);
+
+        &__form {
+            margin-top: 64px;
+        }
+
+        &__button_black {
+            background-color: black;
+            color: white;
+        }
+    }
+}
+
+
+@media (max-width: 768px) {
+    .menu-mob {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+    }
+}
+    
+    .for__item {
+        height: 268px;
+    }
+    

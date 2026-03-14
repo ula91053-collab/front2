@@ -1,0 +1,448 @@
+$color-black: #000000;
+$color-white: #ffffff;
+$color-gray: #888888;
+$color-light-gray: #c4c4c4;
+
+/* Фон для страницы каталога */
+.main-img--catalog {
+    background-image: url('./img/top_catalog.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Основной контейнер */
+.header {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Большой заголовок в каталоге */
+.hero__title_catalog {
+    font-size: 64px;
+    line-height: 70px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 1);
+    padding: 127px 0 126px;
+}
+
+/* Панель с фильтрами и навигацией */
+.catalog__controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    margin-top: 64px;
+    margin-bottom: 36px;
+}
+
+/* Навигационная цепочка (хлебные крошки) */
+.catalog__filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Ссылки в навигации */
+.catalog__filter a {
+    color: #000000;
+    font-size: 16px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* Контейнер для кнопок фильтров */
+.selection-panel {
+    display: flex;
+    gap: 20px;
+}
+
+/* Кнопка фильтра */
+.selection-option {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #c4c4c4;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Активная кнопка фильтра */
+.selection-option.active .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Текст в кнопке фильтра */
+.selection-option span {
+    font-size: 16px;
+    color: #333;
+}
+
+/* Стрелка в кнопке фильтра */
+.dropdown-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #333;
+    transition: transform 0.3s ease;
+}
+
+/* Выпадающее окно фильтров */
+.selection-dropdown {
+    display: block;
+    width: 542px;
+    background-color: #ffffff;
+    box-shadow: 0px 0px 30px 0px #c4c4c4;
+    position: absolute;
+    left: -377px;
+    top: 55px;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* Область с опциями фильтров */
+.selection-options {
+    width: 445px;
+    height: 392px;
+    display: flex;
+    justify-content: space-between;
+    margin: 40px;
+}
+
+/* Колонка с фильтрами */
+.options-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 189px;
+}
+
+/* Группа опций фильтра */
+.option-group {
+    display: flex;
+    margin-bottom: 14px;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* Заголовок группы фильтров */
+.option-title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+/* Текст опции фильтра */
+.option-text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 17px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Кнопки внизу фильтров */
+.selection-actions {
+    float: right;
+    margin-right: 40px;
+    margin-top: -20px;
+    margin-bottom: 40px;
+}
+
+/* Кнопка применения фильтров */
+.action-button {
+    box-sizing: border-box;
+    border: 1px solid #000000;
+    border-radius: 50px;
+    width: 190px;
+    height: 40px;
+    margin: auto;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 34px;
+    text-align: center;
+    background-color: #ffffff;
+    font-family: "Montserrat";
+    cursor: pointer;
+}
+
+/* Эффект при наведении на кнопку */
+.action-button:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Палитра цветов для фильтра */
+.color-selectors {
+    width: 189px;
+    display: flex;
+    gap: 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Цветные чекбоксы */
+.color-selectors input[type="checkbox"] + label {
+    width: 15px;
+    height: 15px;
+    padding-left: 0;
+}
+
+/* Контейнер для ползунка цены */
+.slider-container {
+    width: 189px;
+}
+
+/* Подпись ползунка */
+.slider-label {
+    font-size: 16px;
+    color: #000000;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Дорожка ползунка */
+.slider-track {
+    position: relative;
+    width: 100%;
+}
+
+/* Сам ползунок */
+.slider-input {
+    width: 100%;
+    appearance: none;
+    background: transparent;
+    position: absolute;
+    pointer-events: none;
+}
+
+/* Стили для трека в Chrome/Safari */
+.slider-input::-webkit-slider-runnable-track {
+    height: 1px;
+    background-color: #000000;
+    position: relative;
+}
+
+/* Стили для бегунка в Chrome/Safari */
+.slider-input::-webkit-slider-thumb {
+    appearance: none;
+    background-color: #000000;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    top: -3px;
+    pointer-events: all;
+}
+
+/* Стили для трека в Firefox */
+.slider-input::-moz-range-track {
+    height: 1px;
+    background-color: #000000;
+}
+
+/* Стили для бегунка в Firefox */
+.slider-input::-moz-range-thumb {
+    background-color: #000000;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    top: -3px;
+    pointer-events: all;
+}
+
+/* Прячем стандартные чекбоксы */
+input[type="checkbox"] {
+    display: none;
+}
+
+/* Стили для кастомных чекбоксов */
+input[type="checkbox"] + label {
+    position: relative;
+    cursor: pointer;
+    line-height: 17px;
+}
+
+/* Внешний вид чекбокса */
+input[type="checkbox"] + label::before {
+    content: '';
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    margin-right: 14px;
+}
+
+/* Галочка в отмеченном чекбоксе */
+input[type="checkbox"]:checked + label::after {
+    content: '✓';
+    position: absolute;
+    left: 3px;
+    top: 1px;
+    font-size: 12px;
+    color: #000000;
+}
+
+/* Особые стили для цветных чекбоксов */
+.color-selectors input[type="checkbox"] + label::before {
+    left: 0;
+    top: 0;
+}
+
+/* Галочка для цветных чекбоксов */
+.color-selectors input[type="checkbox"]:checked + label::after {
+    content: '✓';
+    position: absolute;
+    left: 3px;
+    top: -1px;
+    font-size: 10px;
+    color: #000000;
+}
+
+/* Цвета для палитры */
+#hue1 + label::before { background-color: white; }
+#hue2 + label::before { background-color: black; }
+#hue3 + label::before { background-color: gray; }
+#hue4 + label::before { background-color: red; }
+#hue5 + label::before { background-color: orangered; }
+#hue6 + label::before { background-color: yellow; }
+#hue7 + label::before { background-color: #00BF2A; }
+#hue8 + label::before { background-color: #1CCC97; }
+#hue9 + label::before { background-color: #009FE3; }
+#hue10 + label::before { background-color: blue; }
+#hue11 + label::before { background-color: #6710D6; }
+#hue12 + label::before { background-color: #9D0DB5; }
+#hue13 + label::before { background-color: #D89AFF; }
+#hue14 + label::before { background-color: #FF65A6; }
+
+/* Особый стиль для черного цвета */
+#hue2 + label::before {
+    background-color: black;
+}
+
+/* Белая галочка на черном фоне */
+#hue2:checked + label::after {
+    content: '✓';
+    position: absolute;
+    left: 3px;
+    top: -1px;
+    font-size: 10px;
+    color: white;
+}
+
+/* Контейнер для радио-кнопок доставки */
+.option-group.delivery-time p {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+/* Прячем стандартные радио-кнопки */
+.delivery-time input[type="radio"] {
+    display: none;
+}
+
+/* Стили для кастомных радио-кнопок */
+.delivery-time input[type="radio"] + label {
+    position: relative;
+    cursor: pointer;
+    line-height: 17px;
+    padding-left: 32px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 400;
+    min-height: 20px;
+}
+
+/* Внешний вид радио-кнопки */
+.delivery-time input[type="radio"] + label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    border-radius: 50%;
+}
+
+/* Галочка в отмеченной радио-кнопке */
+.delivery-time input[type="radio"]:checked + label::after {
+    content: '✓';
+    position: absolute;
+    left: 5px;
+    top: 0;
+    font-size: 11px;
+    color: #000000;
+    font-weight: bold;
+}
+
+/* Сетка товаров */
+.catalog__products {
+    row-gap: 48px;
+}
+
+/* Кнопка "Показать ещё" */
+.catalog__show-more {
+    text-align: center;
+    margin: 31px 0 64px;
+}
+
+/* Ссылка "Показать ещё" */
+.catalog__link {
+    display: flex;
+    color: #000000;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+
+/* Изображение товара */
+.product__image {
+    width: 100%;
+    height: auto;
+}
+
+/* Название товара */
+.product__name {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 16px;
+}
+
+/* Описание товара */
+.product__description {
+    font-size: 14px;
+    color: #888888;
+    margin-top: 8px;
+}
+
+/* Цена товара */
+.product__price {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 16px;
+}
